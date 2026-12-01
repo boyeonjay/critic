@@ -1,0 +1,10 @@
+.ai
+.claude
+.agents
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.env*
+node_modules
+.next
+supabase
