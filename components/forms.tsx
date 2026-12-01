@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useState } from 'react'
+import { useActionState, useEffect, useState } from 'react'
 import { addCritique, createPoem, updatePenName, type FormState } from '@/app/actions'
 import { SubmitButton } from './submit-button'
 
@@ -49,11 +49,11 @@ export function PoemForm() {
 
 export function CritiqueForm({ poemId }: { poemId: string }) {
   const [body, setBody] = useState('')
-  const [state, action] = useActionState(async (prev: FormState, form: FormData) => {
-    const next = await addCritique(poemId, prev, form)
-    if (next.ok) setBody('')
-    return next
-  }, initial)
+  // Passing the server action itself lets the form work without JavaScript.
+  const [state, action] = useActionState(addCritique.bind(null, poemId), initial)
+  useEffect(() => {
+    if (state.ok) setBody('')
+  }, [state])
   return (
     <form action={action} className="stack">
       <label>
