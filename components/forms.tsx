@@ -49,13 +49,15 @@ export function PoemForm() {
 
 export function CritiqueForm({ poemId }: { poemId: string }) {
   const [body, setBody] = useState('')
-  // Passing the server action itself lets the form work without JavaScript.
-  const [state, action] = useActionState(addCritique.bind(null, poemId), initial)
+  // Send the poem id as a field: using .bind() here made submissions without
+  // JavaScript hang.
+  const [state, action] = useActionState(addCritique, initial)
   useEffect(() => {
     if (state.ok) setBody('')
   }, [state])
   return (
     <form action={action} className="stack">
+      <input type="hidden" name="poem_id" value={poemId} />
       <label>
         비평 남기기
         <textarea name="body" required rows={6} minLength={10} maxLength={3000}

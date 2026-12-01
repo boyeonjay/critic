@@ -52,10 +52,9 @@ export async function deletePoem(id: string) {
   redirect('/my')
 }
 
-export async function addCritique(
-  poemId: string, _prev: FormState, form: FormData,
-): Promise<FormState> {
+export async function addCritique(_prev: FormState, form: FormData): Promise<FormState> {
   const { supabase } = await requireUser()
+  const poemId = readText(form, 'poem_id')
   const body = readText(form, 'body').trim()
   if (!isUuid(poemId)) return { error: SAVE_ERROR }
   if (!isLength(body, 10, 3000)) return { error: '비평을 10~3,000자로 적어주세요.' }
